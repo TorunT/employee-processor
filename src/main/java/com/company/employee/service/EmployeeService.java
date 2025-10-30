@@ -7,7 +7,6 @@ import java.util.stream.Collectors;
 
 public class EmployeeService {
 
-    // Function interface: Employee -> "name - department"
     private static final Function<Employee, String> employeeInfo =
             emp -> emp.getName() + " - " + emp.getDepartment();
 

@@ -1,4 +1,5 @@
-package main.java.com.company.employee.model;
+package com.company.employee.model;
+
 public class Employee {
     private String name;
     private int age;
