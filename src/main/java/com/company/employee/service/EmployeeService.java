@@ -1,7 +1,7 @@
 package com.company.employee.service;
 
 import com.company.employee.model.Employee;
-import java.util.*;
+import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -17,10 +17,13 @@ public class EmployeeService {
     }
 
     public double getAverageSalary(List<Employee> employees) {
-        return employees.stream()
-                .mapToDouble(Employee::getSalary)
-                .average()
-                .orElse(0);
+    double total = employees.stream()
+            .mapToDouble(Employee::getSalary)
+            .sum();
+
+    long count = employees.size();
+
+    return count == 0 ? 0.0 : total / count;
     }
 
     public List<Employee> filterByAge(List<Employee> employees, int ageThreshold) {
